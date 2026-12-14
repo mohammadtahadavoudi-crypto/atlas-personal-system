@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="ATLAS — Your Personal Intelligence System">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ATLAS | داشبورد شخصی</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2d;--panel2:#19243a;--line:#293650;--text:#edf2fb;--muted:#9aa9c1;--accent:#8ea8ff;--accent2:#b7c6ff;--good:#65d6ae;--warn:#f4c66a;--bad:#ff8585;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#25365b 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{padding:24px 16px;border-left:1px solid var(--line);background:#0e1525eF;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 10px 26px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#9fb4ff,#566fae);display:grid;place-items:center;color:#0b1020;font-weight:900;font-size:19px;box-shadow:0 8px 30px #7089d933}
+.brand strong{letter-spacing:2px;font-size:19px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:3px}
+.navlabel{font-size:10px;color:#71819e;padding:12px 12px 8px;letter-spacing:1px}
+.nav button{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#aebbd0;text-align:right;padding:12px;border-radius:12px;margin:3px 0}
+.nav button:hover,.nav button.active{background:#202d48;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidefoot{position:absolute;bottom:20px;right:18px;left:18px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:11px;line-height:1.9}
+main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:1.5px}.topbar h1{font-size:25px;margin:7px 0 0}.date{color:var(--muted);font-size:12px}
+.pill{border:1px solid #35506e;background:#17253b;color:#b9caff;padding:8px 12px;border-radius:30px;font-size:11px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#172238,#121a2b);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.card h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:16px;background:#1b2942;border-radius:14px}.stat b{font-size:27px;display:block;margin-bottom:6px}.stat span{font-size:11px;color:var(--muted)}
+.action{border:1px solid #435a80;background:#253653;color:#eaf0ff;padding:10px 14px;border-radius:11px;font-size:12px}.action.primary{background:#8ea8ff;color:#10182a;border-color:#8ea8ff;font-weight:bold}.action.ghost{background:transparent;border-color:var(--line);color:var(--muted)}.action.danger{border-color:#76444c;color:#ffaaaa;background:#341f2a}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{width:100%;background:#0e1728;border:1px solid #33435f;border-radius:10px;padding:11px;color:var(--text);outline:none}.field:focus{border-color:var(--accent)}textarea.field{min-height:100px;resize:vertical}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #26344d}.task:last-child{border:0}.task input{accent-color:#91aaff;width:17px;height:17px}.task .tasktext{flex:1;font-size:12px}.task.done .tasktext{text-decoration:line-through;color:#71819e}.tag{font-size:10px;color:#b7c7e6;background:#263650;padding:5px 8px;border-radius:20px}
+.modulegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.module{background:#1b2942;border:1px solid #2b3c59;border-radius:15px;padding:16px;text-align:right;color:var(--text);min-height:125px}.module:hover{border-color:#829cf0;transform:translateY(-2px)}.module .mi{font-size:22px}.module b{display:block;margin:10px 0 5px;font-size:13px}.module small{color:var(--muted);font-size:10px;line-height:1.7}
+.view{display:none}.view.active{display:block}.section-title{font-size:20px;margin:0 0 8px}.section-desc{color:var(--muted);font-size:12px;margin:0 0 22px;line-height:1.9}
+.listitem{padding:13px;border:1px solid #293954;border-radius:12px;margin:9px 0;background:#111c2e}.listitem b{font-size:13px}.listitem p{font-size:11px;color:var(--muted);line-height:1.8;margin:7px 0 0;white-space:pre-wrap}
+.empty{padding:25px;text-align:center;color:#8191ab;font-size:12px;border:1px dashed #34445f;border-radius:12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .wide{grid-column:1/-1}
+.footer-note{color:#72819a;font-size:10px;line-height:1.9;margin-top:22px}
+.toast{position:fixed;bottom:22px;left:22px;background:#dce6ff;color:#10182a;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:0 8px 30px #0007;display:none;z-index:10}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:4px 8px 12px}.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav button{width:auto;white-space:nowrap;padding:9px 11px}.nav button span:last-child{font-size:11px}main{padding:22px 16px}.modulegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.stats{grid-template-columns:1fr 1fr 1fr;gap:7px}.stat{padding:12px}.stat b{font-size:21px}.topbar h1{font-size:21px}.date{display:none}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">A</div><div><strong>ATLAS</strong><small>YOUR PERSONAL INTELLIGENCE SYSTEM</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="home"><span class="ico">⌂</span><span>نمای کلی</span></button>
+  <button data-view="edu"><span class="ico">▤</span><span>EDU · تحصیل</span></button>
+  <button data-view="life"><span class="ico">◷</span><span>LIFE · زندگی</span></button>
+  <button data-view="research"><span class="ico">⌕</span><span>RESEARCH · پژوهش</span></button>
+  <button data-view="projects"><span class="ico">▦</span><span>PROJECTS · پروژه‌ها</span></button>
+  <button data-view="creative"><span class="ico">✧</span><span>CREATIVE STUDIO</span></button>
+  <button data-view="settings"><span class="ico">⚙</span><span>تنظیمات و داده‌ها</span></button>
+ </nav>
+ <div class="sidefoot">نسخه 0.1 · Local-first<br>اطلاعات روی همین مرورگر ذخیره می‌شود.</div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">PERSONAL COMMAND CENTER</div><h1 id="pageTitle">نمای کلی</h1></div><div class="row"><span class="pill">● حالت محلی فعال</span><span class="date" id="today"></span></div></header>
+
+<section class="view active" id="home">
+ <div class="grid">
+  <div class="card span-12"><div class="cardhead"><div><div class="eyebrow">WELCOME BACK</div><h2 style="font-size:19px;margin-top:7px">مرکز فرماندهی ATLAS</h2><div class="muted small" style="margin-top:7px">ایده‌ها را به برنامه، و برنامه‌ها را به پیشرفت تبدیل کن.</div></div><span class="pill">نسخه آغازین</span></div>
+   <div class="modulegrid">
+    <button class="module" data-jump="edu"><span class="mi">▤</span><b>EDU</b><small>یادگیری، آزمون و مرور هوشمند</small></button>
+    <button class="module" data-jump="life"><span class="mi">◷</span><b>LIFE</b><small>وظایف، زمان و پیگیری روزانه</small></button>
+    <button class="module" data-jump="research"><span class="mi">⌕</span><b>RESEARCH</b><small>منابع، ایده‌ها و یادداشت پژوهش</small></button>
+    <button class="module" data-jump="projects"><span class="mi">▦</span><b>PROJECTS</b><small>پروژه‌ها، مراحل و تصمیم‌ها</small></button>
+    <button class="module" data-jump="creative"><span class="mi">✧</span><b>CREATIVE</b><small>ایده‌پردازی و تولید محتوا</small></button>
+   </div>
+  </div>
+  <div class="card span-12"><div class="cardhead"><h2>نمای سریع</h2><span class="muted small">بر اساس داده‌های ذخیره‌شده</span></div><div class="stats">
+   <div class="stat"><b id="statTasks">0</b><span>کل وظایف</span></div><div class="stat"><b id="statDone">0</b><span>انجام‌شده</span></div><div class="stat"><b id="statProjects">0</b><span>پروژه‌ها</span></div>
+  </div></div>
+  <div class="card span-7"><div class="cardhead"><h2>وظایف پیش‌رو</h2><button class="action ghost" data-jump="life">مدیریت وظایف ←</button></div><div id="homeTasks"></div></div>
+  <div class="card span-5"><div class="cardhead"><h2>شروع سریع</h2></div><div class="row"><button class="action primary" data-jump="life">＋ افزودن وظیفه</button><button class="action" data-jump="edu">ثبت مطالعه</button></div><p class="muted small" style="line-height:2;margin-top:16px">پیشنهاد: هر روز سه اولویت اصلی را مشخص کن. ATLAS کمک می‌کند مسیر را شفاف نگه داری.</p></div>
+ </div>
+</section>
+
+<section class="view" id="edu">
+ <h2 class="section-title">EDU · فضای یادگیری</h2><p class="section-desc">ثبت جلسه‌های مطالعه، نکته‌های آموزشی و مرور پیشرفت درسی.</p>
+ <div class="grid">
+  <div class="card span-5"><div class="cardhead"><h2>ثبت جلسه مطالعه</h2></div>
+   <form id="studyForm" class="formgrid"><input class="field" name="subject" placeholder="درس / مبحث" required><input class="field" name="minutes" type="number" min="1" placeholder="مدت (دقیقه)" required><textarea class="field wide" name="notes" placeholder="چه خواندی؟ چه چیزی نیاز به مرور دارد؟"></textarea><button class="action primary wide">ثبت جلسه</button></form>
+  </div>
+  <div class="card span-7"><div class="cardhead"><h2>سوابق مطالعه</h2><span class="muted small" id="studyCount"></span></div><div id="studyList"></div></div>
+ </div>
+</section>
+
+<section class="view" id="life">
+ <h2 class="section-title">LIFE · مدیریت زندگی و زمان</h2><p class="section-desc">وظایف را ثبت کن، اولویت بده و وضعیت انجام آن‌ها را پیگیری کن.</p>
+ <div class="grid">
+  <div class="card span-5"><div class="cardhead"><h2>وظیفه جدید</h2></div><form id="taskForm" class="formgrid">
+   <input class="field wide" name="title" placeholder="عنوان وظیفه" required>
+   <select class="field" name="priority"><option value="عادی">اولویت عادی</option><option value="بالا">اولویت بالا</option><option value="فوری">فوری</option></select>
+   <input class="field" name="due" type="date" aria-label="تاریخ">
+   <select class="field wide" name="category"><option>شخصی</option><option>دانشگاه</option><option>پژوهش</option><option>پروژه</option></select>
+   <button class="action primary wide">＋ افزودن وظیفه</button>
+  </form></div>
+  <div class="card span-7"><div class="cardhead"><h2>فهرست وظایف</h2><span class="muted small" id="taskCount"></span></div><div id="taskList"></div></div>
+ </div>
+</section>
+
+<section class="view" id="research">
+ <h2 class="section-title">RESEARCH · دفتر پژوهش</h2><p class="section-desc">ایده‌ها، منابع و یادداشت‌های پژوهشی را در یک محل نگه دار. این بخش جایگزین جست‌وجوی علمی و ارزیابی منابع نیست.</p>
+ <div class="grid"><div class="card span-5"><div class="cardhead"><h2>ثبت یادداشت پژوهشی</h2></div><form id="researchForm" class="formgrid"><input class="field wide" name="title" placeholder="عنوان / سؤال پژوهش" required><input class="field" name="kind" placeholder="نوع: ایده، مقاله، منبع..."><input class="field" name="source" placeholder="لینک یا مشخصات منبع"><textarea class="field wide" name="notes" placeholder="خلاصه، روش، یافته یا سؤال‌های باز"></textarea><button class="action primary wide">ذخیره یادداشت</button></form></div><div class="card span-7"><div class="cardhead"><h2>یادداشت‌ها</h2></div><div id="researchList"></div></div></div>
+</section>
+
+<section class="view" id="projects">
+ <h2 class="section-title">PROJECTS · مدیریت پروژه‌ها</h2><p class="section-desc">پروژه‌ها را با وضعیت و توضیح کوتاه ثبت کن تا مسیر اجرا قابل مشاهده باشد.</p>
+ <div class="grid"><div class="card span-5"><div class="cardhead"><h2>پروژه جدید</h2></div><form id="projectForm" class="formgrid"><input class="field wide" name="title" placeholder="نام پروژه" required><select class="field wide" name="status"><option>در حال برنامه‌ریزی</option><option>در حال اجرا</option><option>متوقف</option><option>تکمیل‌شده</option></select><textarea class="field wide" name="notes" placeholder="هدف، خروجی یا گام بعدی"></textarea><button class="action primary wide">＋ ایجاد پروژه</button></form></div><div class="card span-7"><div class="cardhead"><h2>پروژه‌های من</h2><span class="muted small" id="projectCount"></span></div><div id="projectList"></div></div></div>
+</section>
+
+<section class="view" id="creative">
+ <h2 class="section-title">CREATIVE STUDIO · کارگاه خلاقیت</h2><p class="section-desc">بریف طراحی، ایده محتوا و طرح‌های اولیه را ثبت کن.</p>
+ <div class="grid"><div class="card span-5"><div class="cardhead"><h2>ثبت بریف خلاقانه</h2></div><form id="creativeForm" class="formgrid"><input class="field wide" name="title" placeholder="عنوان ایده / خروجی" required><input class="field" name="format" placeholder="قالب: پوستر، اسلاید، پست..."><input class="field" name="audience" placeholder="مخاطب هدف"><textarea class="field wide" name="notes" placeholder="هدف، سبک بصری، پیام و محدودیت‌ها"></textarea><button class="action primary wide">ذخیره بریف</button></form></div><div class="card span-7"><div class="cardhead"><h2>ایده‌های ثبت‌شده</h2></div><div id="creativeList"></div></div></div>
+</section>
+
+<section class="view" id="settings">
+ <h2 class="section-title">تنظیمات و داده‌ها</h2><p class="section-desc">مدیریت نسخه محلی، پشتیبان‌گیری و بازیابی اطلاعات.</p>
+ <div class="grid">
+  <div class="card span-6"><div class="cardhead"><h2>وضعیت سیستم</h2></div><div class="listitem"><b>ذخیره‌سازی</b><p>LocalStorage مرورگر · فقط روی همین مرورگر و دستگاه</p></div><div class="listitem"><b>اتصال هوش مصنوعی</b><p>غیرفعال · بدون API و بدون ارسال خودکار اطلاعات</p></div><div class="listitem"><b>همگام‌سازی ابری</b><p>در این نسخه وجود ندارد؛ برای دسترسی چنددستگاهی باید backend اضافه شود.</p></div><div class="listitem"><b>نصب به‌صورت اپ</b><p>در مرورگرهای پشتیبانی‌شده، از منوی مرورگر گزینه Install app / Add to Home Screen را انتخاب کن.</p></div></div>
+  <div class="card span-6"><div class="cardhead"><h2>پشتیبان‌گیری</h2></div><p class="muted small" style="line-height:2">یک فایل JSON از اطلاعات ذخیره‌شده دریافت کن. برای انتقال به دستگاه دیگر، فایل را آنجا بازیابی کن.</p><div class="row"><button class="action primary" id="exportBtn">↓ خروجی گرفتن</button><label class="action" for="importFile">↑ بازیابی فایل</label><input id="importFile" type="file" accept="application/json" hidden></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button class="action danger" id="resetBtn">پاک‌کردن تمام داده‌ها</button></div>
+ </div>
+ <p class="footer-note">نکته امنیتی: داده‌های محلی ممکن است با پاک‌کردن داده‌های مرورگر از بین بروند. مرتب خروجی پشتیبان بگیر. این نسخه برای استفاده شخصی و آزمایشی است و هنوز سامانه حساب کاربری یا همگام‌سازی ندارد.</p>
+</section>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='atlas_v01_data';
+const empty={tasks:[],studies:[],research:[],projects:[],creative:[]};
+let data=load();
+function load(){try{return {...empty,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(empty)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function emptyMsg(msg='هنوز موردی ثبت نشده است.'){return `<div class="empty">${msg}</div>`}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('pageTitle').textContent=({home:'نمای کلی',edu:'EDU · تحصیل',life:'LIFE · زندگی',research:'RESEARCH · پژوهش',projects:'PROJECTS · پروژه‌ها',creative:'CREATIVE STUDIO',settings:'تنظیمات و داده‌ها'})[v]||'ATLAS';}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-jump]');if(b)showView(b.dataset.jump)});
+function formObj(form){return Object.fromEntries(new FormData(form).entries())}
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let x=formObj(e.target);data.tasks.unshift({id:id(),...x,done:false,created:new Date().toISOString()});e.target.reset();save();toast('وظیفه اضافه شد.')});
+document.getElementById('studyForm').addEventListener('submit',e=>{e.preventDefault();data.studies.unshift({id:id(),...formObj(e.target),created:new Date().toISOString()});e.target.reset();save();toast('جلسه مطالعه ثبت شد.')});
+for(const [form,key] of [['researchForm','research'],['projectForm','projects'],['creativeForm','creative']]){
+ document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();data[key].unshift({id:id(),...formObj(e.target),created:new Date().toISOString()});e.target.reset();save();toast('اطلاعات ذخیره شد.')});
+}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-check="${t.id}" ${t.done?'checked':''}><div class="tasktext">${esc(t.title)} <span class="tag">${esc(t.category||'')}</span> <span class="tag">${esc(t.priority||'')}</span>${t.due?`<div class="muted small">${esc(t.due)}</div>`:''}</div><button class="action ghost" data-delete-task="${t.id}" aria-label="حذف">×</button></div>`}
+function cardHTML(x,delAttr,meta=''){return `<div class="listitem"><div class="row" style="justify-content:space-between"><b>${esc(x.title||x.subject||'بدون عنوان')}</b><button class="action ghost" ${delAttr}="${x.id}">حذف</button></div>${meta?`<span class="tag">${esc(meta)}</span>`:''}${x.notes?`<p>${esc(x.notes)}</p>`:''}${x.source?`<p>${esc(x.source)}</p>`:''}${x.minutes?`<p>${esc(x.minutes)} دقیقه · ${esc(x.subject)}</p>`:''}<p class="muted">${new Date(x.created).toLocaleDateString('fa-IR')}</p></div>`}
+function renderAll(){
+ const tasks=data.tasks;document.getElementById('statTasks').textContent=tasks.length;document.getElementById('statDone').textContent=tasks.filter(t=>t.done).length;document.getElementById('statProjects').textContent=data.projects.length;
+ document.getElementById('homeTasks').innerHTML=tasks.filter(t=>!t.done).slice(0,5).map(taskHTML).join('')||emptyMsg('فعلاً وظیفه باز نداری.');
+ document.getElementById('taskList').innerHTML=tasks.map(taskHTML).join('')||emptyMsg();
+ document.getElementById('taskCount').textContent=`${tasks.filter(t=>!t.done).length} باز · ${tasks.filter(t=>t.done).length} انجام‌شده`;
+ document.getElementById('studyList').innerHTML=data.studies.map(x=>cardHTML(x,'data-delete-study',x.minutes+' دقیقه')).join('')||emptyMsg();document.getElementById('studyCount').textContent=data.studies.length+' جلسه';
+ document.getElementById('researchList').innerHTML=data.research.map(x=>cardHTML(x,'data-delete-research',x.kind||'یادداشت')).join('')||emptyMsg();
+ document.getElementById('projectList').innerHTML=data.projects.map(x=>cardHTML(x,'data-delete-project',x.status)).join('')||emptyMsg();document.getElementById('projectCount').textContent=data.projects.length+' پروژه';
+ document.getElementById('creativeList').innerHTML=data.creative.map(x=>cardHTML(x,'data-delete-creative',[x.format,x.audience].filter(Boolean).join(' · '))).join('')||emptyMsg();
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-check]')){let t=data.tasks.find(x=>x.id===e.target.dataset.check);if(t){t.done=e.target.checked;save()}}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;for(const [attr,key] of [['data-delete-task','tasks'],['data-delete-study','studies'],['data-delete-research','research'],['data-delete-project','projects'],['data-delete-creative','creative']]){if(b.hasAttribute(attr)){data[key]=data[key].filter(x=>x.id!==b.getAttribute(attr));save();toast('حذف شد.');return}}});
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='atlas-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('فایل پشتیبان آماده شد.')};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());for(const k of Object.keys(empty))if(!Array.isArray(v[k]))throw Error();if(!confirm('اطلاعات فعلی با محتوای فایل جایگزین شود؟'))return;data={...empty,...v};save();toast('بازیابی انجام شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('تمام اطلاعات ATLAS از این مرورگر پاک شود؟ این کار قابل بازگشت نیست.')){data=structuredClone(empty);save();toast('اطلاعات پاک شد.')}};
+document.getElementById('today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
